@@ -19,6 +19,7 @@ else:
 
 parts = []
 append = parts.append
+single = [bytes((c,)) for c in range(256)]
 i, end = 0, len(data)
 CH = 1 << 24
 while i < end:
@@ -32,9 +33,9 @@ while i < end:
         n = n * 10 + data[i] - 48
         i += 1
     if n <= CH:
-        append(bytes((c,)) * n)
+        append(single[c] * n)
     else:
-        rep = bytes((c,)) * CH
+        rep = single[c] * CH
         while n >= CH:
             append(rep)
             n -= CH
